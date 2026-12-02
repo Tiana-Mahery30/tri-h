@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRI-H — Auto-École & Formation Pro à Antananarivo</title>
+<meta name="description" content="TRI-H, auto-école et centre de formation professionnelle à Antananarivo depuis 1989. Permis A B C D, conduite sécuritaire, sensibilisation routière." />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{brand:{50:'#eef4ff',100:'#dbe6fe',600:'#1f54d8',700:'#1a44b0'},accent:'#e8a317',ink:'#0f172a'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+html{font-family:'Inter',system-ui,sans-serif;scroll-padding-top:72px}
+[data-lucide]{width:1.25rem;height:1.25rem;stroke-width:1.75}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.visible{opacity:1;transform:none}
+.slide{transition:opacity .7s ease}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1f54d8}
+.lift{transition:background-color .25s,border-color .25s,transform .25s}
+.lift:hover{border-color:#1f54d8}
+.ptx{will-change:translate}.slide{overflow:hidden}
+.field{width:100%;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;padding:.75rem 1rem;font-size:.875rem;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:#1f54d8;box-shadow:0 0 0 3px #dbe6fe}
+.field:user-invalid{border-color:#b91c1c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.5rem;padding:.8rem 1.4rem;font-size:.875rem;font-weight:600;transition:background-color .2s,color .2s,border-color .2s}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+a:focus-visible,button:focus-visible{outline:2px solid #e8a317;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.slide{transition:none}html{scroll-behavior:auto}.ptx{translate:none!important}}
+</style>
+</head>
+<body class="bg-white text-slate-700 antialiased">
+
+<!-- HEADER -->
+<header id="header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300 border-b border-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-[72px]">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid place-items-center w-10 h-10 rounded-lg bg-brand-600 text-white font-bold text-sm">TRI</span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-bold text-lg tracking-tight text-white" data-nav-text>TRI-H</span>
+        <span class="text-[10px] uppercase tracking-[.16em] text-white/70" data-nav-sub>Auto-École & Formation Pro</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8" aria-label="Navigation principale">
+      <a href="#accueil" class="nav-link text-sm font-medium text-white/85 hover:text-white transition">Accueil</a>
+      <a href="#apropos" class="nav-link text-sm font-medium text-white/85 hover:text-white transition">À propos</a>
+      <a href="#services" class="nav-link text-sm font-medium text-white/85 hover:text-white transition">Services</a>
+      <a href="#equipe" class="nav-link text-sm font-medium text-white/85 hover:text-white transition">L'équipe</a>
+      <a href="#contact" class="nav-link text-sm font-medium text-white/85 hover:text-white transition">Contact</a>
+      <a href="#contact" class="btn bg-accent text-ink hover:bg-white">Nous contacter</a>
+    </nav>
+    <button id="burger" class="md:hidden relative w-10 h-10 grid place-items-center text-white" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="burger-line block w-6 h-0.5 bg-current transition absolute"></span>
+      <span class="burger-line block w-6 h-0.5 bg-current transition absolute"></span>
+      <span class="burger-line block w-6 h-0.5 bg-current transition absolute"></span>
+    </button>
+  </div>
+  <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-slate-200">
+    <nav class="px-4 py-3 flex flex-col" aria-label="Navigation mobile">
+      <a href="#accueil" class="mobile-link px-3 py-3 text-slate-700 border-b border-slate-100">Accueil</a>
+      <a href="#apropos" class="mobile-link px-3 py-3 text-slate-700 border-b border-slate-100">À propos</a>
+      <a href="#services" class="mobile-link px-3 py-3 text-slate-700 border-b border-slate-100">Services</a>
+      <a href="#equipe" class="mobile-link px-3 py-3 text-slate-700 border-b border-slate-100">L'équipe</a>
+      <a href="#contact" class="mobile-link px-3 py-3 text-slate-700">Contact</a>
+      <a href="#contact" class="mobile-link btn mt-2 bg-brand-600 text-white">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="accueil" class="relative min-h-screen flex items-center overflow-hidden bg-ink">
+  <div class="absolute inset-0 overflow-hidden">
+    <img data-parallax="0.4" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1920&q=80" alt="Conduite sécuritaire" class="ptx absolute -top-[25%] left-0 w-full h-[150%] object-cover" loading="eager" />
+    <div class="absolute inset-0 bg-ink/75"></div>
+  </div>
+  <div data-parallax="0.22" aria-hidden="true" class="absolute right-[-3%] top-[14%] text-[26vw] font-extrabold leading-none text-white/[0.06] select-none pointer-events-none">1989</div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 w-full">
+    <div data-parallax="-0.12" class="ptx max-w-3xl">
+      <span class="reveal inline-flex items-center gap-2 border border-white/25 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-white/90">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Confiance · Sécurité
+      </span>
+      <h1 class="reveal mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white" style="--d:.08s">
+        Notre objectif : former des conducteurs <span class="text-accent">autonomes</span> et soucieux de la <span class="text-accent">sécurité</span>
+      </h1>
+      <p class="reveal mt-6 text-lg text-white/80 leading-relaxed max-w-xl" style="--d:.16s">
+        Auto-école et centre de formation professionnelle à Antananarivo depuis 1989. Permis A, B, C, D et conduite sécuritaire pour entreprises.
+      </p>
+      <div class="reveal mt-10 flex flex-col sm:flex-row gap-3" style="--d:.24s">
+        <a href="#apropos" class="btn bg-accent text-ink hover:bg-white">MORE DETAILS <i data-lucide="arrow-right"></i></a>
+        <a href="#services" class="btn border border-white/40 text-white hover:bg-white hover:text-ink">Nos services</a>
+      </div>
+    </div>
+    <div class="reveal mt-20 grid grid-cols-3 gap-6 max-w-xl border-t border-white/20 pt-8" style="--d:.32s">
+      <div>
+        <div class="text-3xl font-bold text-white"><span class="counter" data-target="35">0</span><span class="text-accent">+</span></div>
+        <div class="mt-1 text-[11px] uppercase tracking-[.14em] text-white/60">Ans d'expérience</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-white"><span class="counter" data-target="4">0</span></div>
+        <div class="mt-1 text-[11px] uppercase tracking-[.14em] text-white/60">Catégories permis</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-white"><span class="counter" data-target="100">0</span><span class="text-accent">%</span></div>
+        <div class="mt-1 text-[11px] uppercase tracking-[.14em] text-white/60">Formateurs qualifiés</div>
+      </div>
+    </div>
+  </div>
+  <a href="#apropos" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 hover:text-white transition" aria-label="Défiler"><i data-lucide="chevron-down"></i></a>
+</section>
+
+<!-- ATOUTS -->
+<section class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-slate-200">
+      <div class="reveal flex items-start gap-4 py-8 lg:px-8 first:lg:pl-0">
+        <span data-parallax="0.16" class="text-brand-600 mt-0.5"><i data-lucide="badge-check"></i></span>
+        <div><h3 class="font-semibold text-ink">Professionnels expérimentés</h3><p class="mt-1 text-sm text-slate-600">Dizaines d'années d'expérience</p></div>
+      </div>
+      <div class="reveal flex items-start gap-4 py-8 lg:px-8" style="--d:.08s">
+        <span data-parallax="-0.12" class="text-brand-600 mt-0.5"><i data-lucide="map-pin"></i></span>
+        <div><h3 class="font-semibold text-ink">Au cœur de Tana</h3><p class="mt-1 text-sm text-slate-600">Accès facile</p></div>
+      </div>
+      <div class="reveal flex items-start gap-4 py-8 lg:px-8" style="--d:.16s">
+        <span data-parallax="0.12" class="text-brand-600 mt-0.5"><i data-lucide="car"></i></span>
+        <div><h3 class="font-semibold text-ink">Nos véhicules</h3><p class="mt-1 text-sm text-slate-600">Récents & bien entretenus</p></div>
+      </div>
+      <div class="reveal flex items-start gap-4 py-8 lg:px-8" style="--d:.24s">
+        <span data-parallax="-0.16" class="text-brand-600 mt-0.5"><i data-lucide="monitor"></i></span>
+        <div><h3 class="font-semibold text-ink">Notre salle de code</h3><p class="mt-1 text-sm text-slate-600">Équipements de qualité</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARROUSEL -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal relative rounded-xl overflow-hidden bg-slate-100">
+      <div id="carousel" class="relative h-[300px] sm:h-[460px]" role="region" aria-roledescription="carrousel" aria-label="Galerie TRI-H">
+        <div class="slide absolute inset-0 opacity-100"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80" alt="Véhicules TRI-H" data-parallax="0.2" class="absolute left-0 -top-[18%] w-full h-[136%] object-cover" loading="lazy" /></div>
+        <div class="slide absolute inset-0 opacity-0"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80" alt="Conduite sur route" data-parallax="0.2" class="absolute left-0 -top-[18%] w-full h-[136%] object-cover" loading="lazy" /></div>
+        <div class="slide absolute inset-0 opacity-0"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1600&q=80" alt="Salle de code" data-parallax="0.2" class="absolute left-0 -top-[18%] w-full h-[136%] object-cover" loading="lazy" /></div>
+        <button id="prev" class="absolute left-4 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Précédent"><i data-lucide="chevron-left"></i></button>
+        <button id="next" class="absolute right-4 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Suivant"><i data-lucide="chevron-right"></i></button>
+        <div id="dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITÉ SÉCURITÉ -->
+<section id="apropos" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <span class="eyebrow">Notre priorité</span>
+        <h2 data-parallax="-0.08" class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Faire de la sécurité routière notre priorité</h2>
+        <p class="mt-5 text-lg text-slate-600 leading-relaxed">Nous sommes tous responsables de la sécurité routière et le risque routier est un risque majeur pour chaque entreprise. Les accidents de la route correspondent à une part importante des accidents du travail et peuvent engendrer des coûts et préjudices importants aux entreprises.</p>
+        <p class="mt-4 text-lg text-slate-600 leading-relaxed">Maîtrisez ce risque et confiez la formation de vos personnels à un centre de formation de référence dans la sécurité routière.</p>
+
+        <div class="mt-10">
+          <div class="flex gap-8 border-b border-slate-200" role="tablist">
+            <button class="tab-btn -mb-px pb-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-600 transition" data-tab="auto" role="tab" aria-selected="true">Auto-École</button>
+            <button class="tab-btn -mb-px pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-ink transition" data-tab="pro" role="tab" aria-selected="false">Formation Pro</button>
+          </div>
+          <div class="mt-6">
+            <div class="tab-panel" data-panel="auto" role="tabpanel">
+              <h3 class="font-semibold text-ink">Formation pour particuliers</h3>
+              <p class="mt-2 text-slate-600">Préparation à l'obtention du permis de conduire (catégories A, B, C, D) — théorie et pratique — et cours de perfectionnement pour titulaires souhaitant renforcer leurs capacités.</p>
+            </div>
+            <div class="tab-panel hidden" data-panel="pro" role="tabpanel">
+              <h3 class="font-semibold text-ink">Formation pour entreprises</h3>
+              <p class="mt-2 text-slate-600">Formation en conduite sécuritaire selon les besoins des sociétés et organismes, pour renforcer la capacité de leurs chauffeurs attitrés ou ponctuels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal relative">
+        <div data-parallax="-0.18" class="absolute -bottom-4 -right-4 w-2/3 h-2/3 bg-brand-100 rounded-xl"></div>
+        <div class="relative rounded-xl overflow-hidden h-[420px]">
+          <img data-parallax="0.22" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Formation en salle" class="ptx absolute -top-[22%] left-0 w-full h-[144%] object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTIER INITIAL -->
+<section class="relative overflow-hidden py-24 bg-white">
+  <div data-parallax="0.3" aria-hidden="true" class="absolute -left-[2%] top-[4%] text-[28vw] font-extrabold leading-none text-slate-100 select-none pointer-events-none">1989</div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-10">
+    <div class="reveal lg:col-span-2">
+      <span class="eyebrow">Notre métier initial · Depuis 1989</span>
+      <h2 data-parallax="-0.08" class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Une formation de base de qualité</h2>
+    </div>
+    <div class="reveal lg:col-span-3 space-y-4 text-lg text-slate-600 leading-relaxed lg:border-l lg:border-slate-200 lg:pl-10" style="--d:.1s">
+      <p>Apprentissage de la conduite pour les candidats aux permis de conduire catégorie A, B, C et D (théorie et pratique).</p>
+      <p>Cours de perfectionnement pour les personnes titulaires de permis souhaitant renforcer leurs capacités.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <span class="eyebrow">Nos services</span>
+      <h2 data-parallax="-0.08" class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Des formations adaptées à vos besoins</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+      <article data-parallax="0.1" class="reveal lift rounded-xl bg-white border border-slate-200 p-8 sm:p-10">
+        <span class="grid place-items-center w-12 h-12 rounded-lg bg-brand-50 text-brand-600"><i data-lucide="building-2"></i></span>
+        <h3 class="mt-6 text-2xl font-semibold text-ink">Formation en conduite sécuritaire</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">Aux besoins des sociétés et organismes intéressés pour renforcer la capacité de leurs chauffeurs attitrés ou ponctuels.</p>
+      </article>
+      <article data-parallax="-0.1" class="reveal rounded-xl bg-ink p-8 sm:p-10 border border-ink hover:border-accent transition-colors" style="--d:.1s">
+        <span class="grid place-items-center w-12 h-12 rounded-lg bg-accent text-ink"><i data-lucide="user"></i></span>
+        <h3 class="mt-6 text-2xl font-semibold text-white">Formation pour particuliers</h3>
+        <p class="mt-3 text-white/70 leading-relaxed">Préparation à l'obtention du permis de conduire ou cours de perfectionnement.</p>
+      </article>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div data-parallax="0.14" class="reveal lift rounded-xl bg-white border border-slate-200 p-6">
+        <span class="text-brand-600"><i data-lucide="id-card"></i></span>
+        <h4 class="mt-4 font-semibold text-ink">Formation Permis</h4><p class="mt-1 text-sm text-slate-600">Catégories A, B, C, D</p>
+      </div>
+      <div data-parallax="-0.06" class="reveal lift rounded-xl bg-white border border-slate-200 p-6" style="--d:.08s">
+        <span class="text-brand-600"><i data-lucide="triangle-alert"></i></span>
+        <h4 class="mt-4 font-semibold text-ink">Sensibilisation</h4><p class="mt-1 text-sm text-slate-600">À la sécurité routière</p>
+      </div>
+      <div data-parallax="0.1" class="reveal lift rounded-xl bg-white border border-slate-200 p-6" style="--d:.16s">
+        <span class="text-brand-600"><i data-lucide="route"></i></span>
+        <h4 class="mt-4 font-semibold text-ink">Conduire</h4><p class="mt-1 text-sm text-slate-600">Sur route & sur piste</p>
+      </div>
+      <div data-parallax="-0.14" class="reveal lift rounded-xl bg-white border border-slate-200 p-6" style="--d:.24s">
+        <span class="text-brand-600"><i data-lucide="clipboard-check"></i></span>
+        <h4 class="mt-4 font-semibold text-ink">Tests d'embauche</h4><p class="mt-1 text-sm text-slate-600">& Tests d'évaluation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section id="equipe" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal order-2 lg:order-1 relative">
+      <div data-parallax="-0.18" class="absolute -bottom-4 -left-4 w-2/3 h-2/3 bg-brand-100 rounded-xl"></div>
+      <div class="relative rounded-xl overflow-hidden h-[420px]">
+        <img data-parallax="0.22" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Équipe de formateurs" class="ptx absolute -top-[22%] left-0 w-full h-[144%] object-cover" loading="lazy" />
+      </div>
+    </div>
+    <div data-parallax="-0.07" class="reveal order-1 lg:order-2">
+      <span class="eyebrow">L'équipe</span>
+      <h2 data-parallax="-0.08" class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Un personnel qualifié et pluridisciplinaire</h2>
+      <p class="mt-5 text-lg text-slate-600 leading-relaxed">Tous nos formateurs ont reçu une formation reconnue dans le domaine de la conduite sécuritaire et délivrent nos formations depuis plusieurs années. Nos moniteurs sont titulaires du CAP Moniteur.</p>
+      <div class="mt-8 grid sm:grid-cols-2 gap-6 border-t border-slate-200 pt-8">
+        <div><div class="text-2xl font-bold text-brand-600">CAP</div><div class="mt-1 text-sm font-semibold text-ink">Moniteur</div><p class="mt-1 text-sm text-slate-500">Tous nos moniteurs sont certifiés.</p></div>
+        <div><div class="text-2xl font-bold text-brand-600">Reconnue</div><div class="mt-1 text-sm font-semibold text-ink">Formation</div><p class="mt-1 text-sm text-slate-500">En conduite sécuritaire.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <span class="eyebrow">Contactez-nous</span>
+      <h2 data-parallax="-0.08" class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">Restez en contact !</h2>
+      <p class="mt-4 text-lg text-slate-600">Pour toutes questions, n'hésitez pas à nous appeler ou à envoyer mails et messages sur Facebook.</p>
+    </div>
+    <div class="mt-14 grid lg:grid-cols-5 gap-8">
+      <div data-parallax="0.08" class="reveal lg:col-span-2 rounded-xl bg-white border border-slate-200 divide-y divide-slate-200 self-start">
+        <div class="flex items-start gap-4 p-6">
+          <span class="text-brand-600 mt-0.5"><i data-lucide="map-pin"></i></span>
+          <div><div class="font-semibold text-ink">Adresse</div><div class="mt-1 text-slate-600">Ampasamadinika<br>Antananarivo 101 — MADAGASCAR</div></div>
+        </div>
+        <a href="tel:+261345455573" class="lift flex items-start gap-4 p-6 hover:bg-slate-50">
+          <span class="text-brand-600 mt-0.5"><i data-lucide="phone"></i></span>
+          <div><div class="font-semibold text-ink">Téléphone</div><div class="mt-1 text-slate-600">(+261) 34 54 555 73</div></div>
+        </a>
+        <a href="mailto:trihdriving@yahoo.fr" class="lift flex items-start gap-4 p-6 hover:bg-slate-50">
+          <span class="text-brand-600 mt-0.5"><i data-lucide="mail"></i></span>
+          <div><div class="font-semibold text-ink">Email</div><div class="mt-1 text-slate-600">trihdriving@yahoo.fr</div></div>
+        </a>
+        <a href="#" target="_blank" rel="noopener" class="lift flex items-start gap-4 p-6 hover:bg-slate-50">
+          <span class="text-brand-600 mt-0.5"><i data-lucide="facebook"></i></span>
+          <div><div class="font-semibold text-ink">Facebook</div><div class="mt-1 text-slate-600">Envoyez-nous un message</div></div>
+        </a>
+      </div>
+
+      <form id="contactForm" data-parallax="-0.05" class="reveal lg:col-span-3 rounded-xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5" style="--d:.1s">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label for="name" class="block text-sm font-medium text-ink">Nom complet</label>
+            <input id="name" name="name" type="text" required placeholder="Votre nom" class="field mt-2" /></div>
+          <div><label for="email" class="block text-sm font-medium text-ink">Email</label>
+            <input id="email" name="email" type="email" required placeholder="vous@exemple.com" class="field mt-2" /></div>
+        </div>
+        <div><label for="subject" class="block text-sm font-medium text-ink">Sujet</label>
+          <select id="subject" name="subject" class="field mt-2">
+            <option>Formation pour entreprise</option><option>Formation pour particulier</option>
+            <option>Tests d'embauche / évaluation</option><option>Demande d'information</option><option>Autre</option>
+          </select></div>
+        <div><label for="message" class="block text-sm font-medium text-ink">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre besoin..." class="field mt-2 resize-none"></textarea></div>
+        <button type="submit" class="btn w-full bg-brand-600 text-white hover:bg-brand-700">Envoyer le message <i data-lucide="send"></i></button>
+        <p id="formStatus" role="status" class="hidden items-center justify-center gap-2 text-sm font-medium text-emerald-700"><i data-lucide="check"></i><span></span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink text-slate-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <a href="#" class="flex items-center gap-3">
+          <span class="grid place-items-center w-10 h-10 rounded-lg bg-brand-600 text-white font-bold text-sm">TRI</span>
+          <span class="font-bold text-lg text-white">TRI-H</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed max-w-xs">Auto-école et centre de formation professionnelle à Antananarivo depuis 1989. Permis A, B, C, D et conduite sécuritaire.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold">Navigation</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="#accueil" class="hover:text-white transition">Accueil</a></li>
+          <li><a href="#apropos" class="hover:text-white transition">À propos</a></li>
+          <li><a href="#services" class="hover:text-white transition">Services</a></li>
+          <li><a href="#equipe" class="hover:text-white transition">L'équipe</a></li>
+          <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold">Coordonnées</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>Ampasamadinika, Antananarivo 101</li><li>MADAGASCAR</li><li>(+261) 34 54 555 73</li><li>trihdriving@yahoo.fr</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>COPYRIGHT © 2023 TRI-H</p><p>Faire de la sécurité routière notre priorité.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+lucide.createIcons();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Header
+const header=document.getElementById('header');
+const navTexts=document.querySelectorAll('[data-nav-text]'),navSubs=document.querySelectorAll('[data-nav-sub]'),navLinks=document.querySelectorAll('.nav-link'),burger=document.getElementById('burger');
+function onScroll(){
+  const s=scrollY>30;
+  header.classList.toggle('bg-white/95',s);header.classList.toggle('backdrop-blur',s);header.classList.toggle('border-slate-200',s);header.classList.toggle('border-transparent',!s);
+  navTexts.forEach(e=>{e.classList.toggle('text-white',!s);e.classList.toggle('text-ink',s)});
+  navSubs.forEach(e=>{e.classList.toggle('text-white/70',!s);e.classList.toggle('text-slate-500',s)});
+  navLinks.forEach(e=>{e.classList.toggle('text-white/85',!s);e.classList.toggle('hover:text-white',!s);e.classList.toggle('text-slate-600',s);e.classList.toggle('hover:text-brand-600',s)});
+  burger.classList.toggle('text-white',!s);burger.classList.toggle('text-ink',s);
+}
+
+// Menu mobile
+const mobileMenu=document.getElementById('mobileMenu'),lines=burger.querySelectorAll('.burger-line');
+function setBurger(open){
+  mobileMenu.classList.toggle('hidden',!open);burger.setAttribute('aria-expanded',open);
+  lines[0].style.transform=open?'rotate(45deg)':'translateY(-6px)';
+  lines[1].style.opacity=open?'0':'1';
+  lines[2].style.transform=open?'rotate(-45deg)':'translateY(6px)';
+}
+setBurger(false);
+burger.addEventListener('click',()=>setBurger(mobileMenu.classList.contains('hidden')));
+document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>setBurger(false)));
+
+// Parallax (désactivé sur mobile et si mouvement réduit)
+const px=[...document.querySelectorAll('[data-parallax]')];
+const pxOn=()=>!reduce;const K=()=>innerWidth>=768?1:.55;px.forEach(e=>e.classList.add('ptx'));
+let tick=false;
+function parallax(){
+  tick=false;
+  px.forEach(el=>{
+    if(!pxOn()){el.style.translate='';return}
+    const r=el.parentElement.getBoundingClientRect();
+    if(r.bottom<-100||r.top>innerHeight+100)return;
+    const c=r.top+r.height/2-innerHeight/2;
+    el.style.translate=`0 ${(-c*parseFloat(el.dataset.parallax)*K()).toFixed(1)}px`;
+  });
+}
+addEventListener('scroll',()=>{onScroll();if(!tick){tick=true;requestAnimationFrame(parallax)}},{passive:true});
+addEventListener('resize',parallax);
+onScroll();parallax();
+
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Compteurs
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,t=+el.dataset.target,d=reduce?1:1500,st=performance.now();
+  (function f(now){const p=Math.min((now-st)/d,1);el.textContent=Math.floor(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.textContent=t})(st);
+  co.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>co.observe(c));
+
+// Onglets
+const tabBtns=document.querySelectorAll('.tab-btn'),tabPanels=document.querySelectorAll('.tab-panel');
+tabBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  const tab=btn.dataset.tab;
+  tabBtns.forEach(b=>{
+    const a=b.dataset.tab===tab;b.setAttribute('aria-selected',a);
+    b.classList.toggle('border-brand-600',a);b.classList.toggle('text-brand-600',a);
+    b.classList.toggle('border-transparent',!a);b.classList.toggle('text-slate-500',!a);b.classList.toggle('hover:text-ink',!a);
+  });
+  tabPanels.forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==tab));
+}));
+
+// Carrousel
+const slides=document.querySelectorAll('#carousel .slide'),dotsC=document.getElementById('dots');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='h-2 w-2 rounded-full bg-white/60 transition-all';d.setAttribute('aria-label',`Aller à l'image ${i+1}`);d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
+const dots=dotsC.querySelectorAll('button');
+function render(){
+  slides.forEach((s,i)=>s.style.opacity=i===cur?'1':'0');
+  dots.forEach((d,i)=>{d.classList.toggle('bg-white',i===cur);d.classList.toggle('bg-white/60',i!==cur);d.classList.toggle('w-6',i===cur);d.classList.toggle('w-2',i!==cur)});
+}
+function goTo(i){cur=(i+slides.length)%slides.length;render()}
+document.getElementById('next').addEventListener('click',()=>goTo(cur+1));
+document.getElementById('prev').addEventListener('click',()=>goTo(cur-1));
+render();
+let auto=reduce?null:setInterval(()=>goTo(cur+1),5000);
+const car=document.getElementById('carousel');
+car.addEventListener('mouseenter',()=>clearInterval(auto));
+car.addEventListener('mouseleave',()=>{if(!reduce)auto=setInterval(()=>goTo(cur+1),5000)});
+
+// Formulaire
+const form=document.getElementById('contactForm'),status=document.getElementById('formStatus');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  status.querySelector('span').textContent='Merci ! Votre message a bien été pris en compte.';
+  status.classList.remove('hidden');status.classList.add('flex');
+  form.reset();
+  setTimeout(()=>{status.classList.add('hidden');status.classList.remove('flex')},5000);
+});
+</script>
+</body>
+</html>
