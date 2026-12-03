@@ -38,7 +38,7 @@ html{font-family:'Inter',system-ui,sans-serif;scroll-padding-top:72px}
 .sfill{transform:scaleY(var(--p,0));transform-origin:top}
 .step .badge{transition:background-color .4s,border-color .4s,color .4s}.step.on .badge{background:#1f54d8;border-color:#1f54d8;color:#fff}
 .step .sbody{opacity:.45;transition:opacity .4s}.step.on .sbody{opacity:1}
-.ptx,.sx{will-change:translate}.sx{opacity:0}html,body{overflow-x:clip}
+#carousel{touch-action:pan-y}#carousel img{-webkit-user-drag:none;user-select:none}.ptx,.sx{will-change:translate}.sx{opacity:0}html,body{overflow-x:clip}
 .field{width:100%;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;padding:.75rem 1rem;font-size:.875rem;transition:border-color .2s,box-shadow .2s}
 .field:focus{outline:none;border-color:#1f54d8;box-shadow:0 0 0 3px #dbe6fe}
 .field:user-invalid{border-color:#b91c1c}
@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #e8a317;outline-offset:2p
     <div class="absolute inset-0 bg-ink/75"></div>
   </div>
   <div data-ghost="-0.3,0.12" aria-hidden="true" class="ghost text-white/[0.05] left-[8%] top-[12%]">TRI-H</div>
-  <div class="wrap relative pt-32 pb-40 w-full">
+  <div class="wrap relative pt-32 pb-28 w-full">
     <div class="max-w-4xl">
       <h1 class="reveal text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-white" style="--d:.08s">Notre objectif : former des conducteurs <span class="text-accent">autonomes</span> et soucieux de la <span class="text-accent">sécurité</span></h1>
       <p class="reveal mt-6 text-xl sm:text-2xl text-white/80 leading-relaxed max-w-2xl" style="--d:.16s">Auto-école et centre de formation professionnelle à Antananarivo depuis 1989. Permis A, B, C, D et conduite sécuritaire pour entreprises.</p>
@@ -112,28 +112,53 @@ a:focus-visible,button:focus-visible{outline:2px solid #e8a317;outline-offset:2p
   </div>
 </section>
 
-<!-- ATOUTS : barre qui chevauche le hero -->
-<section class="relative z-10 -mt-16">
-  <div class="wrap">
-    <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-      <div class="bg-white p-7 flex items-center gap-4"><span class="ico shrink-0"><i data-lucide="badge-check"></i></span><div><h3 class="font-semibold text-ink">Professionnels expérimentés</h3><p class="mt-1 text-sm text-slate-600">Dizaines d'années d'expérience</p></div></div>
-      <div class="bg-white p-7 flex items-center gap-4"><span class="ico shrink-0"><i data-lucide="map-pin"></i></span><div><h3 class="font-semibold text-ink">Au cœur de Tana</h3><p class="mt-1 text-sm text-slate-600">Accès facile</p></div></div>
-      <div class="bg-white p-7 flex items-center gap-4"><span class="ico shrink-0"><i data-lucide="car"></i></span><div><h3 class="font-semibold text-ink">Nos véhicules</h3><p class="mt-1 text-sm text-slate-600">Récents & bien entretenus</p></div></div>
-      <div class="bg-white p-7 flex items-center gap-4"><span class="ico shrink-0"><i data-lucide="monitor"></i></span><div><h3 class="font-semibold text-ink">Notre salle de code</h3><p class="mt-1 text-sm text-slate-600">Équipements de qualité</p></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- CARROUSEL -->
 <section class="pt-20 pb-0 lg:pt-28">
   <div class="wrap">
     <div class="reveal frame !h-[300px] sm:!h-[460px]" id="carousel" role="region" aria-roledescription="carrousel" aria-label="Galerie TRI-H">
-      <div class="slide absolute inset-0 opacity-100"><img data-bg src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80" alt="Véhicules TRI-H" class="-top-[15%] h-[130%]" loading="lazy" /></div>
-      <div class="slide absolute inset-0 opacity-0"><img data-bg src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80" alt="Conduite sur route" class="-top-[15%] h-[130%]" loading="lazy" /></div>
-      <div class="slide absolute inset-0 opacity-0"><img data-bg src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1600&q=80" alt="Salle de code" class="-top-[15%] h-[130%]" loading="lazy" /></div>
-      <button id="prev" class="absolute left-4 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Précédent"><i data-lucide="chevron-left"></i></button>
-      <button id="next" class="absolute right-4 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Suivant"><i data-lucide="chevron-right"></i></button>
-      <div id="dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      <div class="slide absolute inset-0 opacity-100">
+        <img data-bg src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Équipe de formateurs" class="-top-[18%] h-[136%]" loading="lazy" />
+        <div class="absolute inset-0 bg-ink/60"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-start px-6 sm:px-10 pb-8 sm:pb-12">
+          <div class="flex items-center gap-4 sm:gap-7 [text-shadow:0_2px_16px_rgba(15,23,42,.45)]">
+            <i data-lucide="badge-check" class="shrink-0 text-accent !w-10 !h-10 sm:!w-16 sm:!h-16 !stroke-[1.5]"></i>
+            <div class="min-w-0"><h3 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] tracking-tight">Professionnels expérimentés</h3><p class="mt-2 text-lg sm:text-2xl text-white/90">Dizaines d'années d'expérience</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 opacity-0">
+        <img data-bg src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80" alt="Conduite sur route" class="-top-[18%] h-[136%]" loading="lazy" />
+        <div class="absolute inset-0 bg-ink/60"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-start px-6 sm:px-10 pb-8 sm:pb-12">
+          <div class="flex items-center gap-4 sm:gap-7 [text-shadow:0_2px_16px_rgba(15,23,42,.45)]">
+            <i data-lucide="map-pin" class="shrink-0 text-accent !w-10 !h-10 sm:!w-16 sm:!h-16 !stroke-[1.5]"></i>
+            <div class="min-w-0"><h3 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] tracking-tight">Au cœur de Tana</h3><p class="mt-2 text-lg sm:text-2xl text-white/90">Accès facile</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 opacity-0">
+        <img data-bg src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80" alt="Véhicules TRI-H" class="-top-[18%] h-[136%]" loading="lazy" />
+        <div class="absolute inset-0 bg-ink/60"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-start px-6 sm:px-10 pb-8 sm:pb-12">
+          <div class="flex items-center gap-4 sm:gap-7 [text-shadow:0_2px_16px_rgba(15,23,42,.45)]">
+            <i data-lucide="car" class="shrink-0 text-accent !w-10 !h-10 sm:!w-16 sm:!h-16 !stroke-[1.5]"></i>
+            <div class="min-w-0"><h3 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] tracking-tight">Nos véhicules</h3><p class="mt-2 text-lg sm:text-2xl text-white/90">Récents & bien entretenus</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 opacity-0">
+        <img data-bg src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1600&q=80" alt="Salle de code" class="-top-[18%] h-[136%]" loading="lazy" />
+        <div class="absolute inset-0 bg-ink/60"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-start px-6 sm:px-10 pb-8 sm:pb-12">
+          <div class="flex items-center gap-4 sm:gap-7 [text-shadow:0_2px_16px_rgba(15,23,42,.45)]">
+            <i data-lucide="monitor" class="shrink-0 text-accent !w-10 !h-10 sm:!w-16 sm:!h-16 !stroke-[1.5]"></i>
+            <div class="min-w-0"><h3 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] tracking-tight">Notre salle de code</h3><p class="mt-2 text-lg sm:text-2xl text-white/90">Équipements de qualité</p></div>
+          </div>
+        </div>
+      </div>
+      <button id="prev" class="absolute left-4 top-1/2 -translate-y-1/2 hidden md:grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Précédent"><i data-lucide="chevron-left"></i></button>
+      <button id="next" class="absolute right-4 top-1/2 -translate-y-1/2 hidden md:grid place-items-center w-11 h-11 rounded-full bg-white text-ink hover:bg-accent transition" aria-label="Suivant"><i data-lucide="chevron-right"></i></button>
+      <div id="dots" class="absolute top-5 right-5 flex gap-2"></div>
     </div>
   </div>
 </section>
@@ -272,7 +297,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #e8a317;outline-offset:2p
         <li><a href="#accueil" class="hover:text-white transition">Accueil</a></li><li><a href="#apropos" class="hover:text-white transition">À propos</a></li><li><a href="#services" class="hover:text-white transition">Services</a></li><li><a href="#equipe" class="hover:text-white transition">L'équipe</a></li><li><a href="#contact" class="hover:text-white transition">Contact</a></li></ul></div>
       <div><h4 class="text-white font-semibold">Coordonnées</h4><ul class="mt-4 space-y-2 text-sm"><li>Ampasamadinika, Antananarivo 101</li><li>MADAGASCAR</li><li>(+261) 34 54 555 73</li><li>trihdriving@yahoo.fr</li></ul></div>
     </div>
-    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"><p>COPYRIGHT © 2023 TRI-H</p><p>Faire de la sécurité routière notre priorité.</p></div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"><p>COPYRIGHT © 2026 TRI-H</p><p>Faire de la sécurité routière notre priorité.</p></div>
   </div>
 </footer>
 
@@ -409,20 +434,33 @@ tabBtns.forEach(btn=>btn.addEventListener('click',()=>{
 // Carrousel
 const slides=document.querySelectorAll('#carousel .slide'),dotsC=document.getElementById('dots');
 let cur=0;
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='h-2 w-2 rounded-full bg-white/60 transition-all';d.setAttribute('aria-label',`Aller à l'image ${i+1}`);d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='h-2 w-2 rounded-full bg-white/60 transition-all';d.setAttribute('aria-label',`Aller à l'image ${i+1}`);d.addEventListener('click',()=>{goTo(i);startAuto()});dotsC.appendChild(d)});
 const dots=dotsC.querySelectorAll('button');
 function render(){
   slides.forEach((s,i)=>s.style.opacity=i===cur?'1':'0');
   dots.forEach((d,i)=>{d.classList.toggle('bg-white',i===cur);d.classList.toggle('bg-white/60',i!==cur);d.classList.toggle('w-6',i===cur);d.classList.toggle('w-2',i!==cur)});
 }
 function goTo(i){cur=(i+slides.length)%slides.length;render()}
-document.getElementById('next').addEventListener('click',()=>goTo(cur+1));
-document.getElementById('prev').addEventListener('click',()=>goTo(cur-1));
+document.getElementById('next').addEventListener('click',()=>{goTo(cur+1);startAuto()});
+document.getElementById('prev').addEventListener('click',()=>{goTo(cur-1);startAuto()});
 render();
-let auto=reduce?null:setInterval(()=>goTo(cur+1),5000);
+// Défilement automatique toutes les 3 s + balayage tactile
+const DELAY=5000;let auto=null;
+function stopAuto(){clearInterval(auto);auto=null}
+function startAuto(){stopAuto();if(!reduce)auto=setInterval(()=>goTo(cur+1),DELAY)}
+startAuto();
 const car=document.getElementById('carousel');
-car.addEventListener('mouseenter',()=>clearInterval(auto));
-car.addEventListener('mouseleave',()=>{if(!reduce)auto=setInterval(()=>goTo(cur+1),5000)});
+car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stopAuto()});
+car.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')startAuto()});
+let sx=null,sy=0;
+car.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;stopAuto()});
+car.addEventListener('pointerup',e=>{
+  if(sx===null)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))goTo(cur+(dx<0?1:-1));
+  if(e.pointerType!=='mouse')startAuto();else if(!car.matches(':hover'))startAuto();
+});
+car.addEventListener('pointercancel',()=>{sx=null;startAuto()});
 
 // Formulaire
 const form=document.getElementById('contactForm'),status=document.getElementById('formStatus');
